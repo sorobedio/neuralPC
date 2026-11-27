@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780" role="img">
+<title>π₀.₅ training recipe and hierarchical inference</title><desc>The paper’s full recipe is broader than the released OpenPI flow-policy training path.</desc>
+<rect width="1280" height="780" fill="#ffffff"/>
+<style>text {font-family:Arial,sans-serif;fill:#1c2a40} .title{font-size:28px;font-weight:700} .subtitle{font-size:16px;fill:#526078} .label{font-size:17px;font-weight:600} .small{font-size:15px} .arrow{fill:none;stroke:#526078;stroke-width:2}</style>
+<text x="36" y="44" class="title" text-anchor="start">π₀.₅ training recipe and hierarchical inference</text>
+<text x="36" y="75" class="subtitle" text-anchor="start">The paper’s full recipe is broader than the released OpenPI flow-policy training path.</text>
+<rect x="50" y="115" width="510" height="110" rx="10" fill="#e8f0ff" stroke="#c7d2df"/>
+<text x="305.0" y="143.0" class="label" text-anchor="middle">1. Discrete pretraining</text>
+<text x="305.0" y="166.0" class="small" text-anchor="middle">Images + text/state → causal output tokens</text>
+<text x="305.0" y="189.0" class="small" text-anchor="middle">Text, boxes, subtasks, FAST action codes</text>
+<text x="305.0" y="212.0" class="small" text-anchor="middle">Cross-entropy only · paper: 280k steps</text>
+<rect x="720" y="115" width="510" height="110" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="975.0" y="143.0" class="label" text-anchor="middle">2. Post-training</text>
+<text x="975.0" y="166.0" class="small" text-anchor="middle">Retain token supervision; add the action expert</text>
+<text x="975.0" y="189.0" class="small" text-anchor="middle">CE + α × flow loss · paper: α = 10</text>
+<text x="975.0" y="212.0" class="small" text-anchor="middle">Paper: 80k additional steps</text>
+<polyline class="arrow" points="560,170 720,170"/>
+<polygon points="720,170 710.0,174.0 710.0,166.0" fill="#526078"/>
+<rect x="50" y="300" width="1180" height="95" rx="10" fill="#f1f3f6" stroke="#c7d2df"/>
+<text x="640.0" y="331.5" class="label" text-anchor="middle">This notebook implements the losses and trainable neural paths</text>
+<text x="640.0" y="354.5" class="small" text-anchor="middle">Default: OpenPI-compatible flow loss. Extra teaching path: teacher-forced CE and combined loss.</text>
+<text x="640.0" y="377.5" class="small" text-anchor="middle">Synthetic labels show mechanics; real text/FAST codecs and the data mixture belong to the data adapter.</text>
+<rect x="50" y="470" width="510" height="85" rx="10" fill="#e8f0ff" stroke="#c7d2df"/>
+<text x="305.0" y="507.5" class="label" text-anchor="middle">High-level inference: the shared VLM</text>
+<text x="305.0" y="530.5" class="small" text-anchor="middle">Scene + task → autoregressive subtask text</text>
+<rect x="720" y="470" width="510" height="85" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="975.0" y="507.5" class="label" text-anchor="middle">Low-level inference: action expert</text>
+<text x="975.0" y="530.5" class="small" text-anchor="middle">Scene + selected subtask + state → action chunk</text>
+<polyline class="arrow" points="560,512 720,512"/>
+<polygon points="720,512 710.0,516.0 710.0,508.0" fill="#526078"/>
+<text x="640" y="457" class="small" text-anchor="middle">re-tokenize subtask</text>
+<text x="50" y="625" class="label" text-anchor="start">π(A, subtask | o, task) = π(A | o, subtask) × π(subtask | o, task)</text>
+<text x="50" y="675" class="small" text-anchor="start">Use the decoded subtask as the low-level prompt and rebuild the prefix cache.</text>
+<text x="50" y="720" class="small" text-anchor="start">Greedy token decoding and 10-step flow sampling are implemented; no robot/environment is included.</text>
+</svg>

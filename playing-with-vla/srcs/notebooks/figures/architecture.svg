@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="770" viewBox="0 0 1200 770" role="img">
+<title>π₀: from an observation to an action chunk</title><desc>Original π₀ • full dimensions shown • the notebook runs the same operations at a smaller size</desc>
+<rect width="1200" height="770" fill="#ffffff"/>
+<style>text {font-family:Arial,sans-serif;fill:#1c2a40} .title{font-size:28px;font-weight:700} .subtitle{font-size:16px;fill:#526078} .label{font-size:17px;font-weight:600} .small{font-size:15px} .arrow{fill:none;stroke:#526078;stroke-width:2}</style>
+<text x="36" y="44" class="title" text-anchor="start">π₀: from an observation to an action chunk</text>
+<text x="36" y="75" class="subtitle" text-anchor="start">Original π₀ • full dimensions shown • the notebook runs the same operations at a smaller size</text>
+<rect x="35" y="115" width="260" height="70" rx="10" fill="#e8f0ff" stroke="#c7d2df"/>
+<text x="165.0" y="145.0" class="label" text-anchor="middle">RGB cameras</text>
+<text x="165.0" y="168.0" class="small" text-anchor="middle">[B, C, 224, 224, 3]</text>
+<rect x="335" y="115" width="240" height="70" rx="10" fill="#e8f0ff" stroke="#c7d2df"/>
+<text x="455.0" y="145.0" class="label" text-anchor="middle">Language token IDs</text>
+<text x="455.0" y="168.0" class="small" text-anchor="middle">[B, L] · L ≤ 48</text>
+<rect x="630" y="115" width="235" height="70" rx="10" fill="#e5f5ee" stroke="#c7d2df"/>
+<text x="747.5" y="145.0" class="label" text-anchor="middle">Robot state q</text>
+<text x="747.5" y="168.0" class="small" text-anchor="middle">[B, 32]</text>
+<rect x="905" y="115" width="260" height="70" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="1035.0" y="145.0" class="label" text-anchor="middle">Noisy actions + time</text>
+<text x="1035.0" y="168.0" class="small" text-anchor="middle">xₜ: [B, 50, 32] · t: [B]</text>
+<polyline class="arrow" points="165,185 165,215"/>
+<polygon points="165,215 161.0,205.0 169.0,205.0" fill="#526078"/>
+<rect x="35" y="215" width="260" height="100" rx="10" fill="#e8f0ff" stroke="#c7d2df"/>
+<text x="165.0" y="249.0" class="label" text-anchor="middle">Shared SigLIP encoder</text>
+<text x="165.0" y="272.0" class="small" text-anchor="middle">14 × 14 patches → 256 tokens</text>
+<text x="165.0" y="295.0" class="small" text-anchor="middle">27 vision blocks → projection</text>
+<polyline class="arrow" points="455,185 455,215"/>
+<polygon points="455,215 451.0,205.0 459.0,205.0" fill="#526078"/>
+<rect x="335" y="215" width="240" height="100" rx="10" fill="#e8f0ff" stroke="#c7d2df"/>
+<text x="455.0" y="249.0" class="label" text-anchor="middle">Token embedding</text>
+<text x="455.0" y="272.0" class="small" text-anchor="middle">Lookup table × √2048</text>
+<text x="455.0" y="295.0" class="small" text-anchor="middle">[B, L, 2048]</text>
+<polyline class="arrow" points="748,185 748,215"/>
+<polygon points="748,215 744.0,205.0 752.0,205.0" fill="#526078"/>
+<rect x="630" y="215" width="235" height="100" rx="10" fill="#e5f5ee" stroke="#c7d2df"/>
+<text x="747.5" y="249.0" class="label" text-anchor="middle">State projection</text>
+<text x="747.5" y="272.0" class="small" text-anchor="middle">32 → 1024</text>
+<text x="747.5" y="295.0" class="small" text-anchor="middle">One state token</text>
+<polyline class="arrow" points="1035,185 1035,215"/>
+<polygon points="1035,215 1031.0,205.0 1039.0,205.0" fill="#526078"/>
+<rect x="905" y="215" width="260" height="100" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="1035.0" y="249.0" class="label" text-anchor="middle">Action + time MLP</text>
+<text x="1035.0" y="272.0" class="small" text-anchor="middle">32 → 1024; concatenate φ(t)</text>
+<text x="1035.0" y="295.0" class="small" text-anchor="middle">2048 → 1024 → SiLU → 1024</text>
+<polyline class="arrow" points="165,315 165,345 305,345 305,365"/>
+<polygon points="305,365 301.0,355.0 309.0,355.0" fill="#526078"/>
+<polyline class="arrow" points="455,315 455,345 305,345"/>
+<polygon points="305,345 315.0,341.0 315.0,349.0" fill="#526078"/>
+<rect x="65" y="365" width="480" height="70" rx="10" fill="#e8f0ff" stroke="#c7d2df"/>
+<text x="305.0" y="395.0" class="label" text-anchor="middle">Prefix: images followed by text</text>
+<text x="305.0" y="418.0" class="small" text-anchor="middle">[B, C × 256 + L, 2048]</text>
+<polyline class="arrow" points="748,315 748,345 895,345 895,365"/>
+<polygon points="895,365 891.0,355.0 899.0,355.0" fill="#526078"/>
+<polyline class="arrow" points="1035,315 1035,345 895,345"/>
+<polygon points="895,345 905.0,341.0 905.0,349.0" fill="#526078"/>
+<rect x="655" y="365" width="480" height="70" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="895.0" y="395.0" class="label" text-anchor="middle">Suffix: state followed by actions</text>
+<text x="895.0" y="418.0" class="small" text-anchor="middle">[B, 1 + 50, 1024]</text>
+<polyline class="arrow" points="305,435 305,475"/>
+<polygon points="305,475 301.0,465.0 309.0,465.0" fill="#526078"/>
+<polyline class="arrow" points="895,435 895,475"/>
+<polygon points="895,475 891.0,465.0 899.0,465.0" fill="#526078"/>
+<rect x="65" y="475" width="1070" height="90" rx="10" fill="#f1f3f6" stroke="#c7d2df"/>
+<text x="600.0" y="504.0" class="label" text-anchor="middle">18 joint layers: BOTH streams pass from layer to layer</text>
+<text x="600.0" y="527.0" class="small" text-anchor="middle">Each layer: separate Q/K/V projections → shared masked attention → split outputs</text>
+<text x="600.0" y="550.0" class="small" text-anchor="middle">Separate output projections, residuals and MLPs; see the detailed layer diagram.</text>
+<text x="600" y="599" class="label" text-anchor="middle">8 query heads × 256 · 1 KV head · prefix width 2048 · suffix width 1024</text>
+<polyline class="arrow" points="1100,565 1100,630"/>
+<polygon points="1100,630 1096.0,620.0 1104.0,620.0" fill="#526078"/>
+<rect x="655" y="630" width="480" height="75" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="895.0" y="662.5" class="label" text-anchor="middle">Final RMSNorm → action projection</text>
+<text x="895.0" y="685.5" class="small" text-anchor="middle">Keep 50 action tokens → vθ(xₜ, o, t): [B, 50, 32]</text>
+<text x="65" y="654" class="label" text-anchor="start">Training: regress the velocity ε − A.</text>
+<text x="65" y="681" class="label" text-anchor="start">Inference: 10 Euler steps, t = 1 → 0.</text>
+<text x="36" y="742" class="subtitle" text-anchor="start">The state and action tokens share expert weights, but belong to different attention-mask blocks.</text>
+</svg>

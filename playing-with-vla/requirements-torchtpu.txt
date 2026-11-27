@@ -1,0 +1,4 @@
+# Install on a TPU host in a separate environment; let TorchTPU resolve its torch build.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch_tpu
+-r requirements-torch.txt

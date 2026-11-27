@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img">
+<title>Who can attend to whom?</title><desc>Rows are queries; columns are keys. The action chunk is bidirectional, not autoregressive.</desc>
+<rect width="1200" height="590" fill="#ffffff"/>
+<style>text {font-family:Arial,sans-serif;fill:#1c2a40} .title{font-size:28px;font-weight:700} .subtitle{font-size:16px;fill:#526078} .label{font-size:17px;font-weight:600} .small{font-size:15px} .arrow{fill:none;stroke:#526078;stroke-width:2}</style>
+<text x="36" y="44" class="title" text-anchor="start">Who can attend to whom?</text>
+<text x="36" y="75" class="subtitle" text-anchor="start">Rows are queries; columns are keys. The action chunk is bidirectional, not autoregressive.</text>
+<text x="287.5" y="145" class="small" text-anchor="middle">Images + text</text>
+<text x="402.5" y="145" class="small" text-anchor="middle">State</text>
+<text x="517.5" y="145" class="small" text-anchor="middle">Actions</text>
+<text x="205" y="232.5" class="label" text-anchor="end">Images + text</text>
+<rect x="230" y="170" width="110" height="110" rx="10" fill="#e8f0ff" stroke="#c7d2df"/>
+<text x="285.0" y="231.0" class="label" text-anchor="middle">YES</text>
+<rect x="345" y="170" width="110" height="110" rx="10" fill="#f7f8fa" stroke="#c7d2df"/>
+<text x="400.0" y="231.0" class="label" text-anchor="middle">—</text>
+<rect x="460" y="170" width="110" height="110" rx="10" fill="#f7f8fa" stroke="#c7d2df"/>
+<text x="515.0" y="231.0" class="label" text-anchor="middle">—</text>
+<text x="205" y="347.5" class="label" text-anchor="end">State</text>
+<rect x="230" y="285" width="110" height="110" rx="10" fill="#e5f5ee" stroke="#c7d2df"/>
+<text x="285.0" y="346.0" class="label" text-anchor="middle">YES</text>
+<rect x="345" y="285" width="110" height="110" rx="10" fill="#e5f5ee" stroke="#c7d2df"/>
+<text x="400.0" y="346.0" class="label" text-anchor="middle">YES</text>
+<rect x="460" y="285" width="110" height="110" rx="10" fill="#f7f8fa" stroke="#c7d2df"/>
+<text x="515.0" y="346.0" class="label" text-anchor="middle">—</text>
+<text x="205" y="462.5" class="label" text-anchor="end">Actions</text>
+<rect x="230" y="400" width="110" height="110" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="285.0" y="461.0" class="label" text-anchor="middle">YES</text>
+<rect x="345" y="400" width="110" height="110" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="400.0" y="461.0" class="label" text-anchor="middle">YES</text>
+<rect x="460" y="400" width="110" height="110" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="515.0" y="461.0" class="label" text-anchor="middle">YES</text>
+<rect x="660" y="170" width="490" height="90" rx="10" fill="#e8f0ff" stroke="#c7d2df"/>
+<text x="905.0" y="199.0" class="label" text-anchor="middle">Block 0 · images and text</text>
+<text x="905.0" y="222.0" class="small" text-anchor="middle">Read all valid prefix tokens.</text>
+<text x="905.0" y="245.0" class="small" text-anchor="middle">Never read state or noisy actions.</text>
+<rect x="660" y="290" width="490" height="90" rx="10" fill="#e5f5ee" stroke="#c7d2df"/>
+<text x="905.0" y="319.0" class="label" text-anchor="middle">Block 1 · state</text>
+<text x="905.0" y="342.0" class="small" text-anchor="middle">Read prefix and state.</text>
+<text x="905.0" y="365.0" class="small" text-anchor="middle">Never read noisy actions.</text>
+<rect x="660" y="410" width="490" height="90" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="905.0" y="439.0" class="label" text-anchor="middle">Block 2 · action chunk</text>
+<text x="905.0" y="462.0" class="small" text-anchor="middle">Read prefix, state and every action token.</text>
+<text x="905.0" y="485.0" class="small" text-anchor="middle">All 50 actions are predicted jointly.</text>
+<text x="36" y="557" class="subtitle" text-anchor="start">Padding blocks key columns; outputs at padded query rows are ignored. RoPE counts valid tokens only.</text>
+</svg>

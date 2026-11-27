@@ -1,0 +1,16 @@
+Original architecture and reference code: Physical Intelligence, OpenPI
+https://github.com/Physical-Intelligence/openpi
+
+Gemma and SigLIP reference modules:
+Copyright 2024 Big Vision Authors.
+Licensed under the Apache License, Version 2.0; see LICENSE.
+
+This educational implementation rewrites those modules in explicit Flax NNX and PyTorch,
+replaces scanned layers with ordinary loops, and omits LoRA, sharding,
+and deployment infrastructure. Attribution also applies to the generated
+notebook copies of these modules. No pretrained weights are distributed here;
+weights and tokenizers remain subject to their respective terms.
+
+The pi0.5 extensions in srcs/pi05 follow OpenPI's adaptive RMSNorm and
+tokenized-state policy, with additional educational token-loss/decoding helpers.
+This attribution also covers their generated notebook copies.

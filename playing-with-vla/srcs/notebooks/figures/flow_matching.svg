@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img">
+<title>Flow matching: two equivalent clocks</title><desc>Straight line below: the training interpolation for one (A, ε) pair. Sampling uses the learned field.</desc>
+<rect width="1200" height="520" fill="#ffffff"/>
+<style>text {font-family:Arial,sans-serif;fill:#1c2a40} .title{font-size:28px;font-weight:700} .subtitle{font-size:16px;fill:#526078} .label{font-size:17px;font-weight:600} .small{font-size:15px} .arrow{fill:none;stroke:#526078;stroke-width:2}</style>
+<text x="36" y="44" class="title" text-anchor="start">Flow matching: two equivalent clocks</text>
+<text x="36" y="75" class="subtitle" text-anchor="start">Straight line below: the training interpolation for one (A, ε) pair. Sampling uses the learned field.</text>
+<rect x="40" y="120" width="245" height="90" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="162.5" y="149.0" class="label" text-anchor="middle">Noise ε</text>
+<text x="162.5" y="172.0" class="small" text-anchor="middle">OpenPI t = 1</text>
+<text x="162.5" y="195.0" class="small" text-anchor="middle">Paper τ = 0</text>
+<rect x="475" y="120" width="250" height="90" rx="10" fill="#f1f3f6" stroke="#c7d2df"/>
+<text x="600.0" y="149.0" class="label" text-anchor="middle">Intermediate xₜ</text>
+<text x="600.0" y="172.0" class="small" text-anchor="middle">(1 − t) A + t ε</text>
+<text x="600.0" y="195.0" class="small" text-anchor="middle">τ = 1 − t</text>
+<rect x="915" y="120" width="245" height="90" rx="10" fill="#e5f5ee" stroke="#c7d2df"/>
+<text x="1037.5" y="149.0" class="label" text-anchor="middle">Clean actions A</text>
+<text x="1037.5" y="172.0" class="small" text-anchor="middle">OpenPI t = 0</text>
+<text x="1037.5" y="195.0" class="small" text-anchor="middle">Paper τ = 1</text>
+<polyline class="arrow" points="285,165 475,165"/>
+<polygon points="475,165 465.0,169.0 465.0,161.0" fill="#526078"/>
+<polyline class="arrow" points="725,165 915,165"/>
+<polygon points="915,165 905.0,169.0 905.0,161.0" fill="#526078"/>
+<text x="380" y="145" class="small" text-anchor="middle">decreasing t</text>
+<text x="820" y="145" class="small" text-anchor="middle">decreasing t</text>
+<rect x="40" y="270" width="535" height="110" rx="10" fill="#e8f0ff" stroke="#c7d2df"/>
+<text x="307.5" y="309.0" class="label" text-anchor="middle">OpenPI convention</text>
+<text x="307.5" y="332.0" class="small" text-anchor="middle">Target: u = ε − A</text>
+<text x="307.5" y="355.0" class="small" text-anchor="middle">Euler: x ← x − vθ / N</text>
+<rect x="625" y="270" width="535" height="110" rx="10" fill="#e5f5ee" stroke="#c7d2df"/>
+<text x="892.5" y="309.0" class="label" text-anchor="middle">Paper convention</text>
+<text x="892.5" y="332.0" class="small" text-anchor="middle">Target: u = A − ε</text>
+<text x="892.5" y="355.0" class="small" text-anchor="middle">Euler: x ← x + vθ / N</text>
+<text x="36" y="432" class="subtitle" text-anchor="start">Training time: t = 0.001 + 0.999 Z, where Z ~ Beta(1.5, 1); more weight on noisy inputs.</text>
+<text x="36" y="475" class="subtitle" text-anchor="start">Inference does not know A: the learned ODE trajectory need not be this straight training line.</text>
+</svg>

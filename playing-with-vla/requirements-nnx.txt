@@ -1,0 +1,14 @@
+# CPU versions used for the final validation. Install the appropriate JAX
+# accelerator build separately on TPU/CUDA hosts; this notebook defaults to CPU.
+jax==0.11.2
+flax==0.12.10
+optax==0.2.8
+numpy>=2.3,<3
+
+# Notebook editing / running. The .py is also an ordinary executable script.
+jupytext>=1.16,<2
+jupyterlab>=4,<5
+
+# Optional testing and real prompt preprocessing.
+pytest>=8,<10
+sentencepiece>=0.2,<1

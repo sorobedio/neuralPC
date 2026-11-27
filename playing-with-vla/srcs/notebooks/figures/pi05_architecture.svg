@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900" role="img">
+<title>π₀.₅: state moves into the prefix; time moves into adaptive norms</title><desc>The SigLIP encoder and two-expert attention structure are retained.</desc>
+<rect width="1280" height="900" fill="#ffffff"/>
+<style>text {font-family:Arial,sans-serif;fill:#1c2a40} .title{font-size:28px;font-weight:700} .subtitle{font-size:16px;fill:#526078} .label{font-size:17px;font-weight:600} .small{font-size:15px} .arrow{fill:none;stroke:#526078;stroke-width:2}</style>
+<text x="36" y="44" class="title" text-anchor="start">π₀.₅: state moves into the prefix; time moves into adaptive norms</text>
+<text x="36" y="75" class="subtitle" text-anchor="start">The SigLIP encoder and two-expert attention structure are retained.</text>
+<rect x="35" y="115" width="270" height="80" rx="10" fill="#e8f0ff" stroke="#c7d2df"/>
+<text x="170.0" y="150.0" class="label" text-anchor="middle">RGB cameras</text>
+<text x="170.0" y="173.0" class="small" text-anchor="middle">Same SigLIP → patch tokens</text>
+<rect x="345" y="115" width="390" height="80" rx="10" fill="#e5f5ee" stroke="#c7d2df"/>
+<text x="540.0" y="150.0" class="label" text-anchor="middle">Task text + normalized real state</text>
+<text x="540.0" y="173.0" class="small" text-anchor="middle">Discretize state → decimal text → tokenizer</text>
+<rect x="785" y="115" width="220" height="80" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="895.0" y="150.0" class="label" text-anchor="middle">Noisy action chunk</text>
+<text x="895.0" y="173.0" class="small" text-anchor="middle">[B, H, D]</text>
+<rect x="1035" y="115" width="210" height="80" rx="10" fill="#e5f5ee" stroke="#c7d2df"/>
+<text x="1140.0" y="150.0" class="label" text-anchor="middle">Flow time t</text>
+<text x="1140.0" y="173.0" class="small" text-anchor="middle">[B]</text>
+<polyline class="arrow" points="170,195 170,245"/>
+<polygon points="170,245 166.0,235.0 174.0,235.0" fill="#526078"/>
+<polyline class="arrow" points="540,195 540,245"/>
+<polygon points="540,245 536.0,235.0 544.0,235.0" fill="#526078"/>
+<rect x="35" y="245" width="700" height="80" rx="10" fill="#e8f0ff" stroke="#c7d2df"/>
+<text x="385.0" y="280.0" class="label" text-anchor="middle">VLM prefix: images + task + tokenized state</text>
+<text x="385.0" y="303.0" class="small" text-anchor="middle">[B, C × 256 + L, 2048] · default text capacity L = 200</text>
+<polyline class="arrow" points="895,195 895,245"/>
+<polygon points="895,245 891.0,235.0 899.0,235.0" fill="#526078"/>
+<rect x="785" y="245" width="220" height="80" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="895.0" y="280.0" class="label" text-anchor="middle">Action projection</text>
+<text x="895.0" y="303.0" class="small" text-anchor="middle">[B, H, 1024] · no state token</text>
+<polyline class="arrow" points="1140,195 1140,245"/>
+<polygon points="1140,245 1136.0,235.0 1144.0,235.0" fill="#526078"/>
+<rect x="1035" y="245" width="210" height="80" rx="10" fill="#e5f5ee" stroke="#c7d2df"/>
+<text x="1140.0" y="269.0" class="label" text-anchor="middle">φ(t) → time MLP</text>
+<text x="1140.0" y="292.0" class="small" text-anchor="middle">Linear → SiLU</text>
+<text x="1140.0" y="315.0" class="small" text-anchor="middle">Linear → SiLU</text>
+<polyline class="arrow" points="385,325 385,400"/>
+<polygon points="385,400 381.0,390.0 389.0,390.0" fill="#526078"/>
+<polyline class="arrow" points="895,325 895,400"/>
+<polygon points="895,400 891.0,390.0 899.0,390.0" fill="#526078"/>
+<rect x="35" y="400" width="970" height="170" rx="10" fill="#f1f3f6" stroke="#c7d2df"/>
+<text x="520.0" y="447.0" class="label" text-anchor="middle">18 joint layers: update BOTH streams</text>
+<text x="520.0" y="470.0" class="small" text-anchor="middle">Separate Q/K/V → one masked attention → split by query rows</text>
+<text x="520.0" y="493.0" class="small" text-anchor="middle">VLM: ordinary RMSNorm + ordinary residuals</text>
+<text x="520.0" y="516.0" class="small" text-anchor="middle">Action: adaptive RMSNorm + time-dependent residual gates</text>
+<text x="520.0" y="539.0" class="small" text-anchor="middle">Both updated streams enter the next layer.</text>
+<polyline class="arrow" points="1140,325 1140,485 1005,485"/>
+<polygon points="1005,485 1015.0,481.0 1015.0,489.0" fill="#526078"/>
+<text x="1120" y="385" class="small" text-anchor="end">condition c(t)</text>
+<polyline class="arrow" points="895,570 895,630"/>
+<polygon points="895,630 891.0,620.0 899.0,620.0" fill="#526078"/>
+<rect x="625" y="630" width="380" height="80" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="815.0" y="665.0" class="label" text-anchor="middle">Final adaptive RMSNorm</text>
+<text x="815.0" y="688.0" class="small" text-anchor="middle">Use scale and shift; discard its gate</text>
+<polyline class="arrow" points="1140,485 1140,670 1005,670"/>
+<polygon points="1005,670 1015.0,666.0 1015.0,674.0" fill="#526078"/>
+<polyline class="arrow" points="815,710 815,760"/>
+<polygon points="815,760 811.0,750.0 819.0,750.0" fill="#526078"/>
+<rect x="625" y="760" width="380" height="70" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="815.0" y="790.0" class="label" text-anchor="middle">Linear velocity head</text>
+<text x="815.0" y="813.0" class="small" text-anchor="middle">[B, H, D] → Euler sampling</text>
+<text x="35" y="650" class="label" text-anchor="start">Only H action rows feed the velocity head.</text>
+<text x="35" y="688" class="small" text-anchor="start">State is already in the prefix KV cache.</text>
+<text x="35" y="726" class="small" text-anchor="start">Changing raw state requires rebuilding its text tokens.</text>
+<text x="35" y="860" class="subtitle" text-anchor="start">The shared attention outputs are split and used by their respective experts; there is no token routing decision.</text>
+</svg>

@@ -1,0 +1,7 @@
+# CPU validation used torch 2.14.1. Install the appropriate CUDA wheel on GPU hosts.
+torch>=2.14,<3
+numpy>=2.3,<3
+jupytext>=1.16,<2
+jupyterlab>=4,<5
+pytest>=8,<10
+sentencepiece>=0.2,<1

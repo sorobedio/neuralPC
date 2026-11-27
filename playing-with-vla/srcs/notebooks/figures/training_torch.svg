@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img">
+<title>The training step</title><desc>One batch → one random interpolation → one model evaluation → one optimizer update</desc>
+<rect width="1200" height="540" fill="#ffffff"/>
+<style>text {font-family:Arial,sans-serif;fill:#1c2a40} .title{font-size:28px;font-weight:700} .subtitle{font-size:16px;fill:#526078} .label{font-size:17px;font-weight:600} .small{font-size:15px} .arrow{fill:none;stroke:#526078;stroke-width:2}</style>
+<text x="36" y="44" class="title" text-anchor="start">The training step</text>
+<text x="36" y="75" class="subtitle" text-anchor="start">One batch → one random interpolation → one model evaluation → one optimizer update</text>
+<rect x="35" y="125" width="235" height="85" rx="10" fill="#e8f0ff" stroke="#c7d2df"/>
+<text x="152.5" y="151.5" class="label" text-anchor="middle">Prepared batch</text>
+<text x="152.5" y="174.5" class="small" text-anchor="middle">images, text, state</text>
+<text x="152.5" y="197.5" class="small" text-anchor="middle">normalized clean actions A</text>
+<polyline class="arrow" points="270,167 330,167"/>
+<polygon points="330,167 320.0,171.0 320.0,163.0" fill="#526078"/>
+<rect x="330" y="125" width="235" height="85" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="447.5" y="151.5" class="label" text-anchor="middle">Sample ε and t</text>
+<text x="447.5" y="174.5" class="small" text-anchor="middle">ε ~ Normal(0, I)</text>
+<text x="447.5" y="197.5" class="small" text-anchor="middle">t ~ shifted Beta</text>
+<polyline class="arrow" points="565,167 625,167"/>
+<polygon points="625,167 615.0,171.0 615.0,163.0" fill="#526078"/>
+<rect x="625" y="125" width="235" height="85" rx="10" fill="#fff0df" stroke="#c7d2df"/>
+<text x="742.5" y="151.5" class="label" text-anchor="middle">Construct path</text>
+<text x="742.5" y="174.5" class="small" text-anchor="middle">xₜ = (1 − t) A + t ε</text>
+<text x="742.5" y="197.5" class="small" text-anchor="middle">target = ε − A</text>
+<polyline class="arrow" points="860,167 925,167"/>
+<polygon points="925,167 915.0,171.0 915.0,163.0" fill="#526078"/>
+<rect x="925" y="125" width="240" height="85" rx="10" fill="#e5f5ee" stroke="#c7d2df"/>
+<text x="1045.0" y="162.5" class="label" text-anchor="middle">Predict velocity</text>
+<text x="1045.0" y="185.5" class="small" text-anchor="middle">vθ = Pi0(o, xₜ, t)</text>
+<polyline class="arrow" points="1045,210 1045,285 1045,315"/>
+<polygon points="1045,315 1041.0,305.0 1049.0,305.0" fill="#526078"/>
+<rect x="925" y="315" width="240" height="85" rx="10" fill="#e5f5ee" stroke="#c7d2df"/>
+<text x="1045.0" y="352.5" class="label" text-anchor="middle">Mean squared error</text>
+<text x="1045.0" y="375.5" class="small" text-anchor="middle">mean((vθ − target)²)</text>
+<polyline class="arrow" points="925,357 860,357"/>
+<polygon points="860,357 870.0,353.0 870.0,361.0" fill="#526078"/>
+<rect x="625" y="315" width="235" height="85" rx="10" fill="#f1f3f6" stroke="#c7d2df"/>
+<text x="742.5" y="341.5" class="label" text-anchor="middle">Differentiate</text>
+<text x="742.5" y="364.5" class="small" text-anchor="middle">loss.backward()</text>
+<text x="742.5" y="387.5" class="small" text-anchor="middle">global-norm clipping</text>
+<polyline class="arrow" points="625,357 565,357"/>
+<polygon points="565,357 575.0,353.0 575.0,361.0" fill="#526078"/>
+<rect x="330" y="315" width="235" height="85" rx="10" fill="#f1f3f6" stroke="#c7d2df"/>
+<text x="447.5" y="341.5" class="label" text-anchor="middle">Update parameters</text>
+<text x="447.5" y="364.5" class="small" text-anchor="middle">AdamW</text>
+<text x="447.5" y="387.5" class="small" text-anchor="middle">warmup + cosine decay</text>
+<polyline class="arrow" points="330,357 270,357"/>
+<polygon points="270,357 280.0,353.0 280.0,361.0" fill="#526078"/>
+<rect x="35" y="315" width="235" height="85" rx="10" fill="#e8f0ff" stroke="#c7d2df"/>
+<text x="152.5" y="341.5" class="label" text-anchor="middle">Update EMA</text>
+<text x="152.5" y="364.5" class="small" text-anchor="middle">θ̄ ← β θ̄ + (1 − β) θ</text>
+<text x="152.5" y="387.5" class="small" text-anchor="middle">save state explicitly</text>
+<text x="36" y="478" class="subtitle" text-anchor="start">Train all parameters connected to the action loss; no backbone freezing, text cross-entropy or RL loss.</text>
+</svg>
